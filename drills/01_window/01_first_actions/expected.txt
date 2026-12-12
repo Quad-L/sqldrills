@@ -1,0 +1,10 @@
+player_name|action_no|location_name|action_type
+aki|1|広場|move
+aki|2|広場|talk
+aki|3|宿屋|move
+ren|1|広場|move
+ren|2|宿屋|move
+ren|3|宿屋|talk
+sora|1|広場|move
+sora|2|広場|talk
+sora|3|鍛冶屋|move

@@ -22,6 +22,7 @@ docker compose up -d
 
 問題は `drills/<章>/<番号>_<短い名前>/README.md` にあります。
 同じフォルダに `expected.txt`（期待する結果）と `answer.sql`（答え）を書き、答え合わせをします。
+解いたあとの模範解答は `model.sql` に置きます（`answer.sql` は自分の答えのまま残し、見比べられるようにする）。
 
 ```sh
 bash check.sh drills/01_window/01_first_actions
