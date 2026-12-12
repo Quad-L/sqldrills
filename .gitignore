@@ -1,0 +1,9 @@
+# パスワードなどの秘密の設定（公開リポジトリなので絶対にコミットしない）
+.env
+*.local
+
+# エディタ・OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

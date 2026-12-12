@@ -1,0 +1,13 @@
+# 練習用の PostgreSQL。
+# 接続情報は .env から読む（.env はコミットしない。項目は .env.example を見る）。
+services:
+  postgres:
+    image: 'postgres:18'
+    environment:
+      - 'POSTGRES_DB=${POSTGRES_DB}'
+      - 'POSTGRES_USER=${POSTGRES_USER}'
+      - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD}'
+    ports:
+      # この PC の中からだけつなげるようにする。
+      # snowtrace が 5432 を使うので、こちらは 5433 にする。
+      - '127.0.0.1:5433:5432'
