@@ -7,6 +7,12 @@ services:
       - 'POSTGRES_DB=${POSTGRES_DB}'
       - 'POSTGRES_USER=${POSTGRES_USER}'
       - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD}'
+      # 時刻を日本時間で表示する（初めて起動したときの設定になる）
+      - 'TZ=Asia/Tokyo'
+    volumes:
+      # 初めて起動したとき、ここに置いた .sql が名前順に実行される（表 → データ）
+      - './schema/01_tables.sql:/docker-entrypoint-initdb.d/01_tables.sql:ro'
+      - './seed/01_data.sql:/docker-entrypoint-initdb.d/02_data.sql:ro'
     ports:
       # この PC の中からだけつなげるようにする。
       # snowtrace が 5432 を使うので、こちらは 5433 にする。
