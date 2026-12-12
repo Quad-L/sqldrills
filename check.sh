@@ -5,6 +5,7 @@
 #
 # 結果は「1行目が列名、2行目から値、列は | で区切る」形で出す。
 # expected.txt もこの形で書く（最後の「(3 rows)」のような行は書かない）。
+# 改行の種類（LF / CRLF）や、最後の行のあとの改行の有無は気にしなくてよい。
 set -euo pipefail
 
 dir="${1:?問題のフォルダを指定してください}"
@@ -23,8 +24,13 @@ actual=$(docker compose exec -T postgres sh -c \
     'psql -X -q -A -F "|" -P footer=off -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
     < "$dir/answer.sql")
 
-# Windows のエディタで保存した改行（CRLF）の違いは無視する
-if diff --strip-trailing-cr <(printf '%s\n' "$actual") "$dir/expected.txt"; then
+# 書き方の小さな違いは無視する:
+#   - Windows のエディタで保存した改行（CRLF）→ tr で \r を消す
+#   - 最後の行のあとの改行の有無 → $(...) は末尾の改行をすべて取り除くので、
+#     actual と同じく printf で改行を1つだけ付け直してそろえる
+expected=$(tr -d '\r' < "$dir/expected.txt")
+
+if diff <(printf '%s\n' "$actual") <(printf '%s\n' "$expected"); then
     echo "OK: 期待する結果と一致しました"
 else
     echo "NG: 上の差分を見てください（< が実際の結果、> が期待する結果）"
