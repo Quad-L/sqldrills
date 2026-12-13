@@ -1,0 +1,3 @@
+player_name|log_id|location_name|gap_minutes
+ren|17|森の入口|1469
+sora|29|宿屋|1335
